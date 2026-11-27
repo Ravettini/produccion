@@ -33,7 +33,7 @@ function vicejefaturaTipoError(tipoEvento: unknown): string | null {
   const ok =
     partes.length > 0 &&
     partes.every((p) => /^(producción|produccion|cobertura)$/i.test(p));
-  if (!ok) return "Fuera de SSCCYRS solo se puede pedir Producción y/o Cobertura.";
+  if (!ok) return "Fuera de SSFN solo se puede pedir Producción y/o Cobertura.";
   return null;
 }
 

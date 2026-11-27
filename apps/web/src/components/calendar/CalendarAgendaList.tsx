@@ -1,3 +1,4 @@
+import { formatInstitutionName } from "../../utils/institutionName";
 import { Link } from "react-router-dom";
 import type { Event, EventStatus } from "../../types";
 import { eventStatusLabels, eventStatusColors } from "../../utils/labels";
@@ -110,7 +111,7 @@ export function CalendarAgendaList({
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-slate-500 truncate">{ev.areaSolicitante}</p>
+                    <p className="text-xs text-slate-500 truncate">{formatInstitutionName(ev.areaSolicitante)}</p>
                     <p className="text-xs text-slate-500 mt-0.5">{getEventHorario(ev)}</p>
                   </Link>
                 </li>

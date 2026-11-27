@@ -27,7 +27,7 @@ export interface User {
   name: string;
   role: Role;
   area?: string | null;
-  /** false = fuera de SSCCYRS (vista verde y límites de carga). */
+  /** false = fuera de SSFN (vista verde y límites de carga). */
   esSsccyrs?: boolean | null;
 }
 

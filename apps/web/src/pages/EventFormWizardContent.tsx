@@ -1,3 +1,4 @@
+import { formatInstitutionName } from "../utils/institutionName";
 import type { EventStatus } from "../types";
 import { Input } from "../components/ui/Input";
 import { TextArea } from "../components/ui/TextArea";
@@ -178,7 +179,7 @@ export function EventFormWizardContent(props: EventFormWizardContentProps) {
           {lockAreaToUser ? (
             <div className="text-center">
               <p className="text-sm text-slate-500 mb-1">Área solicitante</p>
-              <p className="font-medium text-slate-900">{userArea}</p>
+              <p className="font-medium text-slate-900">{formatInstitutionName(userArea ?? "")}</p>
             </div>
           ) : (
             <Select

@@ -134,7 +134,7 @@ export function createMockPrisma() {
       id: "user-admin-general",
       email: "admin.ssccyrs@gobierno.gob",
       password: passwordHash,
-      name: "Administrador General SSCCYRS",
+      name: "Administrador General SSFN",
       role: "ADMINISTRADOR_GENERAL",
       area: "SS. de Cultura Ciudadana y Responsabilidad Social",
       esSsccyrs: true,

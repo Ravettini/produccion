@@ -1,3 +1,4 @@
+import { formatInstitutionName } from "../utils/institutionName";
 import { useState } from "react";
 import { Navigate } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -48,7 +49,7 @@ function SsccyrsToggle({
 }) {
   return (
     <div>
-      <p className="text-sm font-medium text-slate-700 mb-2">¿Es SSCCYRS?</p>
+      <p className="text-sm font-medium text-slate-700 mb-2">¿Pertenece a Familia y Natalidad (SSFN)?</p>
       <div className="flex gap-2">
         <button
           type="button"
@@ -234,14 +235,14 @@ export default function Admin() {
                 {users.map((u) => (
                   <div key={u.id} className="p-4 space-y-3">
                     <div className="min-w-0">
-                      <p className="font-medium text-slate-900 break-words">{u.name}</p>
+                      <p className="font-medium text-slate-900 break-words">{formatInstitutionName(u.name)}</p>
                       <p className="text-sm text-slate-600 break-all">{u.email}</p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                       <RoleBadge role={u.role as Role} />
                       {u.area && (
                         <span className="text-xs text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full truncate max-w-full">
-                          {u.area}
+                          {formatInstitutionName(u.area)}
                         </span>
                       )}
                     </div>
@@ -282,12 +283,12 @@ export default function Admin() {
                     {users.map((u) => (
                       <tr key={u.id} className="hover:bg-slate-50">
                         <td className="px-3 sm:px-4 py-3 text-slate-800">{u.email}</td>
-                        <td className="px-3 sm:px-4 py-3 text-slate-800">{u.name}</td>
+                        <td className="px-3 sm:px-4 py-3 text-slate-800">{formatInstitutionName(u.name)}</td>
                         <td className="px-3 sm:px-4 py-3">
                           <RoleBadge role={u.role as Role} />
                         </td>
                         <td className="px-3 sm:px-4 py-3 text-slate-600 text-sm hidden lg:table-cell">
-                          {u.area ?? "—"}
+                          {formatInstitutionName(u.area ?? "—")}
                         </td>
                         <td className="px-3 sm:px-4 py-3 text-slate-600 text-xs hidden md:table-cell">
                           {u.createdAt ? formatDateShort(u.createdAt) : "—"}

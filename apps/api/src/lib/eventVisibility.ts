@@ -160,7 +160,7 @@ export function isStaffAdmin(role?: string | null): boolean {
 
 /**
  * ¿El usuario puede ver este evento?
- * - ADMINISTRADOR_GENERAL: todos los eventos de SSCCYRS (todos los estados/tipos); no vicejefatura ni otras SS
+ * - ADMINISTRADOR_GENERAL: todos los eventos de SSFN (todos los estados/tipos); no vicejefatura ni otras SS
  * - ADMIN: solo Producción/Cobertura
  * - SUPERADMIN / Validador: todos
  * - Director General / Organización: eventos de su subsecretaría
@@ -187,6 +187,9 @@ function foldArea(area?: string | null): string {
 /** Cada área pertenece a una sola subsecretaría. */
 const SUBSECRETARIAS: Record<string, string[]> = {
   "cultura-ciudadana": [
+    "subsecretaria de familia y natalidad",
+    "ss. de familia y natalidad",
+    "familia y natalidad",
     "ss. de cultura ciudadana y responsabilidad social",
     "cultura ciudadana y responsabilidad social",
     "dg responsabilidad social",
@@ -246,7 +249,7 @@ export function subsecretariaDe(area?: string | null): string | null {
 
 const AREAS_SSCCRS = new Set(SUBSECRETARIAS["cultura-ciudadana"]);
 
-/** DGs y proyectos de SSCCYRS. */
+/** DGs y proyectos de SSFN. */
 export function isSubsecretariaCulturaCiudadana(area?: string | null): boolean {
   return AREAS_SSCCRS.has(foldArea(area));
 }
@@ -275,7 +278,7 @@ export function canUserSeeEvent(
     ["ADMIN", "ADMINISTRADOR_GENERAL", "INSTITUCIONALES", "AGENDA"].includes(user.role)
   ) return true;
 
-  // Administrador general: todo SSCCYRS (cualquier estado/tipo). Sin vicejefatura ni otras SS.
+  // Administrador general: todo SSFN (cualquier estado/tipo). Sin vicejefatura ni otras SS.
   if (user.role === "ADMINISTRADOR_GENERAL") {
     return isSubsecretariaCulturaCiudadana(event.areaSolicitante);
   }

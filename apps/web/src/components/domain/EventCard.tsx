@@ -1,3 +1,4 @@
+import { formatInstitutionName } from "../../utils/institutionName";
 import { Link } from "react-router-dom";
 import { Calendar, Clock } from "lucide-react";
 import type { Event, EventStatus, ProposalStatus, Role } from "../../types";
@@ -87,8 +88,8 @@ export function EventCard({ event, userRole, userArea, className }: EventCardPro
           <dt className="text-xs font-medium text-slate-400 uppercase tracking-wide">
             Área solicitante
           </dt>
-          <dd className="text-slate-700 mt-0.5 truncate" title={event.areaSolicitante}>
-            {event.areaSolicitante}
+          <dd className="text-slate-700 mt-0.5 truncate" title={formatInstitutionName(event.areaSolicitante)}>
+            {formatInstitutionName(event.areaSolicitante)}
           </dd>
         </div>
       </dl>

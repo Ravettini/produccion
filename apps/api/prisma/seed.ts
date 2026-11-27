@@ -37,7 +37,7 @@ async function main() {
   const adminGeneral = await prisma.user.upsert({
     where: { email: "admin.ssccyrs@gobierno.gob" },
     update: {
-      name: "Administrador General SSCCYRS",
+      name: "Administrador General SSFN",
       role: "ADMINISTRADOR_GENERAL",
       area: "SS. de Cultura Ciudadana y Responsabilidad Social",
       esSsccyrs: true,
@@ -45,7 +45,7 @@ async function main() {
     create: {
       email: "admin.ssccyrs@gobierno.gob",
       password: hash,
-      name: "Administrador General SSCCYRS",
+      name: "Administrador General SSFN",
       role: "ADMINISTRADOR_GENERAL",
       area: "SS. de Cultura Ciudadana y Responsabilidad Social",
       esSsccyrs: true,

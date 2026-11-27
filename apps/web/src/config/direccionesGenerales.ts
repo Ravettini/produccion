@@ -1,10 +1,10 @@
 /**
  * Áreas del organigrama de Vicejefatura (Decreto 306/26) más las que ya se usaban.
- * Las DG y proyectos que ya estaban en la app son de SSCCYRS.
- * El organigrama del PDF suma el resto de Vicejefatura, que ven quienes no son SSCCYRS.
+ * Las DG y proyectos que ya estaban en la app son de SSFN.
+ * El organigrama del PDF suma el resto de Vicejefatura, que ven quienes no son SSFN.
  */
 export const DIRECCIONES_GENERALES_OPTIONS: { value: string; label: string }[] = [
-  { value: "Ss. de Cultura Ciudadana y Responsabilidad Social", label: "Ss. de Cultura Ciudadana y Responsabilidad Social" },
+  { value: "Ss. de Cultura Ciudadana y Responsabilidad Social", label: "Subsecretaría de Familia y Natalidad" },
   { value: "DG Responsabilidad Social", label: "DG Responsabilidad Social" },
   { value: "DG Cultura del Servicio Público", label: "DG Cultura del Servicio Público" },
   { value: "DG Transformación Cultural", label: "DG Transformación Cultural" },
@@ -27,7 +27,7 @@ export const DIRECCIONES_GENERALES_OPTIONS: { value: string; label: string }[] =
   { value: "DG Inclusión Digital", label: "DG Inclusión Digital" },
   { value: "DG Formación Laboral para personas con discapacidad", label: "DG Formación Laboral para personas con discapacidad" },
   { value: "DG Técnica, Administrativa y Legal", label: "DG Técnica, Administrativa y Legal" },
-  { value: "Cultura Ciudadana y Responsabilidad Social", label: "Cultura Ciudadana y Responsabilidad Social (anterior)" },
+  { value: "Cultura Ciudadana y Responsabilidad Social", label: "Familia y Natalidad (anterior)" },
   { value: "Cultura del Servicio Público", label: "Cultura del Servicio Público (anterior)" },
   { value: "Políticas de Juventud", label: "Políticas de Juventud (anterior)" },
   { value: "Responsabilidad Social", label: "Responsabilidad Social (anterior)" },

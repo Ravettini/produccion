@@ -1,3 +1,4 @@
+import { formatInstitutionName } from "../../utils/institutionName";
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { FileDown } from "lucide-react";
@@ -221,9 +222,9 @@ export function EventOverview({
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <Detail label="Requiere">{event.tipoEvento}</Detail>
-                <Detail label="Área solicitante">{event.areaSolicitante}</Detail>
+                <Detail label="Área solicitante">{formatInstitutionName(event.areaSolicitante)}</Detail>
                 {dgsConvocadas.length > 0 && (
-                  <Detail label="DGs co-organizadoras">{dgsConvocadas.join(", ")}</Detail>
+                  <Detail label="DGs co-organizadoras">{dgsConvocadas.map(formatInstitutionName).join(", ")}</Detail>
                 )}
                 {event.usuarioSolicitante && (
                   <Detail label="Referente del área solicitante">{event.usuarioSolicitante}</Detail>

@@ -1,3 +1,4 @@
+import { formatInstitutionName } from "../utils/institutionName";
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -114,7 +115,7 @@ export default function Calendar() {
         const q = filterBusqueda.toLowerCase();
         if (
           !e.titulo.toLowerCase().includes(q) &&
-          !e.areaSolicitante?.toLowerCase().includes(q) &&
+          !formatInstitutionName(e.areaSolicitante ?? "").toLowerCase().includes(q) &&
           !e.tipoEvento.toLowerCase().includes(q)
         )
           return false;
@@ -199,7 +200,7 @@ export default function Calendar() {
         <Select
           options={[
             { value: "", label: "Todas las áreas" },
-            ...areasUnicas.map((a) => ({ value: a, label: a })),
+            ...areasUnicas.map((a) => ({ value: a, label: formatInstitutionName(a) })),
           ]}
           value={filterArea}
           onChange={(e) => setFilterArea(e.target.value)}
@@ -326,13 +327,13 @@ export default function Calendar() {
                           key={ev.id}
                           to={`/events/${ev.id}`}
                           className={`block text-[10px] sm:text-xs p-1.5 rounded-lg border transition-colors truncate ${getAreaPastelClass(ev.areaSolicitante)} hover:brightness-95`}
-                          title={`${ev.titulo} — ${ev.areaSolicitante} — ${getEventHorario(ev)}${pendingLabel ? ` — ${pendingLabel}` : ""}`}
+                          title={`${ev.titulo} — ${formatInstitutionName(ev.areaSolicitante)} — ${getEventHorario(ev)}${pendingLabel ? ` — ${pendingLabel}` : ""}`}
                         >
                           <span className="font-medium text-slate-800 block truncate">
                             {ev.titulo}
                           </span>
                           <span className="text-slate-600 truncate block">
-                            {ev.areaSolicitante}
+                            {formatInstitutionName(ev.areaSolicitante)}
                           </span>
                           <span className="text-slate-600 truncate block">
                             {getEventHorario(ev)}

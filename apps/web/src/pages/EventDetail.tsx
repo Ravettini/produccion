@@ -1,3 +1,4 @@
+import { formatInstitutionName } from "../utils/institutionName";
 import { useState, useEffect } from "react";
 import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
@@ -312,7 +313,7 @@ export default function EventDetail() {
     // ignore
   }
 
-  const subtitleParts = [event.areaSolicitante, publicoLabel, modalidadLabel, formatEventDate(event.fechaTentativa)].filter(Boolean);
+  const subtitleParts = [formatInstitutionName(event.areaSolicitante), publicoLabel, modalidadLabel, formatEventDate(event.fechaTentativa)].filter(Boolean);
 
   const handleGoToTab = (targetTab: "estado" | "requerimientos", filterEstado?: ProposalStatus) => {
     setTab(targetTab);

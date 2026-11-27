@@ -10,7 +10,7 @@ try {
   const user = await prisma.user.upsert({
     where: { email },
     update: {
-      name: "Administrador General SSCCYRS",
+      name: "Administrador General SSFN",
       role: "ADMINISTRADOR_GENERAL",
       area: "SS. de Cultura Ciudadana y Responsabilidad Social",
       esSsccyrs: true,
@@ -19,7 +19,7 @@ try {
     create: {
       email,
       password: hash,
-      name: "Administrador General SSCCYRS",
+      name: "Administrador General SSFN",
       role: "ADMINISTRADOR_GENERAL",
       area: "SS. de Cultura Ciudadana y Responsabilidad Social",
       esSsccyrs: true,

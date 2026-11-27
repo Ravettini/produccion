@@ -1,3 +1,4 @@
+import { formatInstitutionName } from "../utils/institutionName";
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -43,12 +44,12 @@ export default function EventList() {
   const specialtyHint = isOutsideSsccyrs(user)
     ? "Ves el calendario y los eventos de tu subsecretaría."
     : user?.role === "ADMINISTRADOR_GENERAL"
-      ? "Ves todos los eventos y estados de SSCCYRS. No incluye vicejefatura ni otras subsecretarías."
+      ? "Ves todos los eventos y estados de SSFN. No incluye vicejefatura ni otras subsecretarías."
       : user?.role === "ADMIN"
       ? "Ves y gestionás eventos con Producción o Cobertura. Los que son solo Institucionales no aparecen."
       : user?.role === "SUPERADMIN" || user?.role === "VALIDADOR"
       ? null
-      : "Ves las DG y proyectos de SSCCYRS, incluida la Ss. de Cultura Ciudadana y Responsabilidad Social.";
+      : "Ves las DG y proyectos de SSFN, incluida la Subsecretaría de Familia y Natalidad.";
 
   const { data: allEvents = [], isLoading, error, refetch } = useQuery({
     queryKey: ["events"],
@@ -80,7 +81,7 @@ export default function EventList() {
       list = list.filter(
         (e) =>
           e.titulo.toLowerCase().includes(q) ||
-          e.areaSolicitante.toLowerCase().includes(q) ||
+          formatInstitutionName(e.areaSolicitante).toLowerCase().includes(q) ||
           e.tipoEvento.toLowerCase().includes(q)
       );
     }
@@ -231,7 +232,7 @@ export default function EventList() {
         />
         <Select
           aria-label="Filtrar por área"
-          options={[{ value: "", label: "Todas las áreas" }, ...areas.map((area) => ({ value: area, label: area }))]}
+          options={[{ value: "", label: "Todas las áreas" }, ...areas.map((area) => ({ value: area, label: formatInstitutionName(area) }))]}
           value={areaFilter}
           onChange={(e) => setAreaFilter(e.target.value)}
           className="w-full"

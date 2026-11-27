@@ -30,7 +30,10 @@ const MES_CORTO = [
 
 /** Abreviaciones típicas de DG para la agenda impresa. */
 const DG_ABBR: Record<string, string> = {
-  "Cultura Ciudadana y Responsabilidad Social": "DGRS",
+  "Cultura Ciudadana y Responsabilidad Social": "SSFN",
+  "Ss. de Cultura Ciudadana y Responsabilidad Social": "SSFN",
+  "Subsecretaría de Familia y Natalidad": "SSFN",
+  "Familia y Natalidad": "SSFN",
   "Bienestar Ciudadano": "DBC",
   "Cultura del Servicio Público": "DCSP",
   "Comunicación Interna": "CI",
@@ -167,7 +170,7 @@ export default function AgendaInstitucionales() {
 
   const mesLabel = MES_CORTO[weekAnchor.getMonth()] ?? "";
   const year = weekAnchor.getFullYear();
-  const sidebarTitle = `AGENDA SSCCYRS - ${mesLabel} ${year}`;
+  const sidebarTitle = `AGENDA SSFN - ${mesLabel} ${year}`;
 
   const handleDownloadJpg = async () => {
     const node = document.getElementById("agenda-ssccyrs-print");
@@ -195,7 +198,7 @@ export default function AgendaInstitucionales() {
       const from = civilFromLocalDate(weekDays[0]!);
       const to = civilFromLocalDate(weekDays[6]!);
       const link = document.createElement("a");
-      link.download = `Agenda-SSCCYRS-${from}_${to}.jpg`;
+      link.download = `Agenda-SSFN-${from}_${to}.jpg`;
       link.href = dataUrl;
       link.click();
     } catch (error) {
@@ -217,7 +220,7 @@ export default function AgendaInstitucionales() {
   return (
     <div className="page-container max-w-[1400px]">
       <PageHeader
-        title="Agenda semanal SSCCYRS"
+        title="Agenda semanal SSFN"
         subtitle="Vista semanal de todos los eventos. Descarga en JPG a color o PDF."
         actions={
           <div className="flex flex-wrap gap-2 print:hidden">

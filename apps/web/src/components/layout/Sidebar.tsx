@@ -1,3 +1,4 @@
+import { formatInstitutionName } from "../../utils/institutionName";
 import { NavLink } from "react-router-dom";
 import {
   CalendarDays,
@@ -115,7 +116,7 @@ export function Sidebar({
             }
           >
             <ClipboardList className="w-5 h-5 flex-shrink-0 opacity-80" aria-hidden />
-            Agenda SSCCYRS
+            Agenda SSFN
           </NavLink>
         )}
         {isAdmin && (
@@ -139,7 +140,7 @@ export function Sidebar({
 
       <div className="p-4 border-t border-sidebar-border">
         <div className="rounded-xl bg-sidebar-hover/80 p-3 mb-2">
-          <p className="text-sm font-medium text-white truncate">{userName ?? "Usuario"}</p>
+          <p className="text-sm font-medium text-white truncate">{formatInstitutionName(userName ?? "Usuario")}</p>
           {userRole && (
             <div className="mt-2 flex items-center gap-2 flex-wrap">
               <RoleBadge role={userRole} />
